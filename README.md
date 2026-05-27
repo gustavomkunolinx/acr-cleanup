@@ -40,7 +40,8 @@ In this case, script will delete the docker images older than 30 days for every 
 
 In this case, script will keep the 5 most recent docker images for every repo in the provided container registry.  Each repo will have no more than 5 images after executing.
 
-## Execute Docker
+## Container example 
+
 ```bash
 docker run \
     -e ServicePrincipalTenant=<value> \

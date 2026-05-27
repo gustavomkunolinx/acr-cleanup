@@ -1,0 +1,13 @@
+services:
+  acr-cleanup:
+    build: .
+    environment:
+      - ServicePrincipalTenant=${ServicePrincipalTenant}
+      - ServicePrincipalClientId=${ServicePrincipalClientId}
+      - ServicePrincipalClientSecret=${ServicePrincipalClientSecret}
+      - SubscriptionId=${SubscriptionId}
+      - ResourceGroupName=${ResourceGroupName}
+      - ContainerRegistryName=${ContainerRegistryName}
+    volumes:
+      - .:/app
+    command: ["./acr-cleanup.sh"]
