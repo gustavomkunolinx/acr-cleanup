@@ -11,6 +11,18 @@ log_info()  { echo "[$(date -u '+%Y-%m-%dT%H:%M:%SZ')] [INFO]  $*"; }
 log_warn()  { echo "[$(date -u '+%Y-%m-%dT%H:%M:%SZ')] [WARN]  $*" >&2; }
 log_error() { echo "[$(date -u '+%Y-%m-%dT%H:%M:%SZ')] [ERROR] $*" >&2; }
 
+# ---- Requirements 
+
+# apt dependencies: jq, util-linux (flock), bc (format_bytes calculations)
+
+# check for required commands
+for cmd in az jq flock bc; do
+    if ! command -v "$cmd" &>/dev/null; then
+        log_error "Required command not found: $cmd. Please ensure it is installed and in the PATH."
+        exit 1
+    fi
+done
+
 # ─── format_bytes ─────────────────────────────────────────────────────────────
 format_bytes() {
     local bytes="${1:-0}"
