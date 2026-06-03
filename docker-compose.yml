@@ -6,8 +6,14 @@ services:
       - ServicePrincipalClientId=${ServicePrincipalClientId}
       - ServicePrincipalClientSecret=${ServicePrincipalClientSecret}
       - SubscriptionId=${SubscriptionId}
-      - ResourceGroupName=${ResourceGroupName}
       - ContainerRegistryName=${ContainerRegistryName}
+      - NoOfDays=${NoOfDays:-30}
+      - NoOfKeptImages=${NoOfKeptImages:-0}
+      - DRY_RUN=${DRY_RUN:-false}
+      - CONCURRENCY=${CONCURRENCY:-10}
+      - OUTPUT_DIR=${OUTPUT_DIR:-/app/output}
+      - RESUME=${RESUME:-true}
     volumes:
       - .:/app
-    command: ["./acr-cleanup.sh"]
+      - ./output:/app/output
+    command: ["bash", "./acr-cleanup.sh"]
